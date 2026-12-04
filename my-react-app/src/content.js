@@ -64,6 +64,7 @@ export const company = {
   email: '',
   website: 'https://emitram.com',
   youtube: 'https://www.youtube.com/@emithram.csc',
+  certifications: 'https://emitram.com/certifications',
 }
 
 export const about = {
@@ -307,6 +308,8 @@ export const partners = [
 // From the brochure: awards and government recognition.
 export const recognitionSection = {
   title: ['Awards &', 'Recognition'],
+  certificationsTitle: 'Certifications',
+  certificationsButton: 'View all certifications', // opens company.certifications
   sub: `${name} and its founder, Dr. Santhosh Thottathil John, have been recognised across Kerala.`,
 }
 export const awards = [
@@ -315,10 +318,29 @@ export const awards = [
   { title: 'Business Insight Award', by: 'Presented by Dr. Thomas Isaac' },
   { title: 'Kamalpatra Award 2021', by: 'Best business person, JCI Zone 19: Santhosh Thottathil John' },
 ]
+// The four certifications shown on emitram.com/certifications.
+// Images are in the /public folder. Leave `image` out to show an icon instead.
 export const certificates = [
-  { title: 'Kerala Startup Mission', text: 'Registered startup: Mithram Digital Hub Pvt Ltd (2020)' },
-  { title: 'DPIIT, Government of India', text: 'Recognised startup under Startup India (2020)' },
-  { title: 'IRCTC', text: 'Authorised railway ticket booking agency for franchisees' },
+  {
+    title: 'Certificate of Recognition',
+    text: 'DPIIT, Government of India: recognised startup under Startup India (2020)',
+    image: '/cert-dpiit.jpg',
+  },
+  {
+    title: 'Kerala Startup Mission',
+    text: 'Registered startup: Mithram Digital Hub Pvt Ltd (2020)',
+    image: '/cert-ksum.jpg',
+  },
+  {
+    title: 'Certificate of Incorporation',
+    text: 'Ministry of Corporate Affairs: Mithram Digital Hub Pvt Ltd, a private limited company',
+    image: '/cert-incorporation.jpg',
+  },
+  {
+    title: 'GST Registration',
+    text: 'Government of India: GST registration certificate (Form GST REG-06)',
+    image: '/cert-gst.jpg',
+  },
 ]
 
 // Testimonials as published on emitram.com.

@@ -620,10 +620,15 @@ function Recognition() {
             </li>
           ))}
         </ul>
-        <ul className="certs">
-          {certificates.map((c) => (
-            <li className="cert reveal" key={c.title}>
-              <Icon name="shieldCheck" />
+        <h3 className="certs-title reveal">{recognitionSection.certificationsTitle}</h3>
+        <ul className="certs certs-images">
+          {certificates.map((c, i) => (
+            <li className={`cert reveal${c.image ? ' has-image' : ''}`} key={c.title} style={{ '--d': `${i * 80}ms` }}>
+              {c.image ? (
+                <img className="cert-img" src={c.image} alt={c.title} loading="lazy" />
+              ) : (
+                <Icon name="shieldCheck" />
+              )}
               <span>
                 <strong>{c.title}</strong>
                 <small>{c.text}</small>
@@ -631,6 +636,14 @@ function Recognition() {
             </li>
           ))}
         </ul>
+        {company.certifications && (
+          <div className="certs-more reveal">
+            <a className="btn btn-teal" href={company.certifications} {...external}>
+              <Icon name="shieldCheck" /> {recognitionSection.certificationsButton}
+              <Icon name="arrow" className="nudge" />
+            </a>
+          </div>
+        )}
 
         <div id="brochure" className="brochure reveal">
           <Waves />

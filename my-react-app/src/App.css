@@ -1979,6 +1979,13 @@ section[id] {
   list-style: none;
 }
 
+/* "View all certifications" button under the certificate cards */
+.certs-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
 .cert {
   display: flex;
   align-items: center;
@@ -2952,5 +2959,54 @@ section[id] {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+  }
+}
+
+/* ── Certifications (images from emitram.com/certifications) ── */
+
+.certs-title {
+  margin-top: 56px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--teal-900);
+}
+
+.certs.certs-images {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cert.has-image {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cert-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 12px;
+  object-fit: contain;
+  background: #fff;
+  border-bottom: 1px solid var(--mint-line);
+}
+
+.cert.has-image > span {
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+
+@media (max-width: 980px) {
+  .certs.certs-images {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .certs.certs-images {
+    grid-template-columns: 1fr;
   }
 }
