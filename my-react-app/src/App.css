@@ -1429,6 +1429,11 @@ section[id] {
   padding: 64px 0 40px;
 }
 
+/* Landing-page footer: brand, office, contact (no services column) */
+.footer-simple {
+  grid-template-columns: 1.5fr 1fr 1fr;
+}
+
 .f-col h3 {
   margin-bottom: 16px;
   font-size: 19px;
@@ -2953,4 +2958,24 @@ section[id] {
     align-items: flex-start;
     gap: 6px;
   }
+}
+
+/* ── Landing page ─────────────────────────────────────── */
+
+/* "What you need to start" sits under the steps on a white section. */
+.needs-after {
+  margin-top: 56px;
+  background: var(--mint);
+  box-shadow: none;
+}
+
+/* The brochure card has its own section, so it needs no top gap. */
+.brochure-section .brochure {
+  margin-top: 0;
+}
+
+/* The base footer hides its 2nd column (services) on phones; here the
+   2nd column is the office address, so keep it visible. */
+.footer-simple .f-col:nth-child(2) {
+  display: block;
 }

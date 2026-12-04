@@ -5,45 +5,24 @@ import {
   profile,
   contact,
   company,
-  about,
   statsSection,
   stats,
-  helpSection,
-  help,
-  cta,
   servicesSection,
   serviceCategories,
-  govServices,
   processSection,
   process,
-  storiesSection,
-  stories,
-  faqSection,
-  faqs,
-  experienceSection,
-  experience,
+  requirements,
   contactSection,
   footer,
   brochure,
-  requirements,
-  trainingSection,
-  irctc,
-  partnersSection,
-  partners,
-  recognitionSection,
-  awards,
-  certificates,
 } from './content.js'
 
 const NAV = [
-  { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
-  { id: 'training', label: 'Training' },
   { id: 'process', label: 'How it works' },
-  { id: 'awards', label: 'Awards' },
-  { id: 'faq', label: 'FAQ' },
+  { id: 'brochure', label: 'Brochure' },
 ]
-const SECTION_IDS = [...NAV.map((n) => n.id), 'stories', 'experience', 'contact']
+const SECTION_IDS = [...NAV.map((n) => n.id), 'contact']
 
 const telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, '')}`
 const waHref = (text = contact.whatsappGreeting) =>
@@ -166,34 +145,6 @@ function useReveal() {
     els.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
-}
-
-function TopBar() {
-  return (
-    <div className="topbar">
-      <div className="container topbar-inner">
-        <p className="topbar-note">
-          <Icon name="award" />
-          <span>
-            {keep(profile.company)} · {profile.award}
-          </span>
-        </p>
-        <div className="topbar-actions">
-          {company.youtube && (
-            <a className="tb-icon" href={company.youtube} {...external} aria-label={`${profile.company} on YouTube`}>
-              <Icon name="youtube" />
-            </a>
-          )}
-          <a className="tb-pill" href={telHref(contact.phone)}>
-            <Icon name="phone" /> {contact.phone}
-          </a>
-          <a className="tb-pill tb-wa" href={waHref()} {...external}>
-            <Icon name="chat" /> WhatsApp
-          </a>
-        </div>
-      </div>
-    </div>
-  )
 }
 
 function Header({ active }) {
@@ -344,37 +295,24 @@ function Hero() {
   )
 }
 
-function About() {
+function Services() {
   return (
-    <section id="about" className="section">
+    <section id="services" className="section">
       <div className="container">
-        <div className="about-card reveal">
-          <div className="about-me">
-            <p className="eyebrow">{about.kicker}</p>
-            <Title parts={about.title} />
-            <span className="title-bar" aria-hidden="true" />
-            {about.paragraphs.map((p) => (
-              <p key={p} className="about-p">
-                {keep(p)}
-              </p>
-            ))}
-            <a href="#contact" className="btn btn-blue">
-              Talk to me <Icon name="arrow" className="nudge" />
-            </a>
-          </div>
-          <div className="about-company">
-            <h3>{keep(about.companyTitle)}</h3>
-            <p>{keep(company.summary)}</p>
-            <ul className="checklist">
-              {about.checklist.map((item) => (
-                <li key={item}>
-                  <Icon name="checkCircle" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="section-head center reveal">
+          <Title parts={servicesSection.title} />
+          <p className="section-sub">{servicesSection.sub}</p>
         </div>
+        <ul className="cat-grid">
+          {serviceCategories.map((c, i) => (
+            <li className="cat reveal" key={c.label} style={{ '--d': `${(i % 5) * 60}ms` }}>
+              <span className="cat-icon">
+                <Icon name={c.icon} />
+              </span>
+              <span>{c.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -408,167 +346,27 @@ function Glance() {
   )
 }
 
-function Help() {
-  return (
-    <section id="help" className="section">
-      <div className="container">
-        <div className="section-head center reveal">
-          <Title parts={helpSection.title} />
-          <p className="section-sub">{helpSection.sub}</p>
-        </div>
-        <div className="help-grid">
-          {help.map((s, i) => (
-            <article className="help-card reveal" key={s.title} style={{ '--d': `${(i % 3) * 90}ms` }}>
-              <span className="help-icon">
-                <Icon name={s.icon} />
-              </span>
-              <h3>{s.title}</h3>
-              <p>{keep(s.text)}</p>
-            </article>
-          ))}
-        </div>
-        <div className="cta-band reveal">
-          <p>{keep(cta.text)}</p>
-          <a href="#contact" className="btn btn-white btn-sm">
-            {cta.button} <Icon name="arrow" className="nudge" />
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Services() {
-  const [allGov, setAllGov] = useState(false)
-  return (
-    <section id="services" className="section section-mint">
-      <div className="container">
-        <div className="section-head center reveal">
-          <Title parts={servicesSection.title} />
-          <p className="section-sub">{servicesSection.sub}</p>
-        </div>
-        <ul className="cat-grid">
-          {serviceCategories.map((c, i) => (
-            <li className="cat reveal" key={c.label} style={{ '--d': `${(i % 5) * 60}ms` }}>
-              <span className="cat-icon">
-                <Icon name={c.icon} />
-              </span>
-              <span>{c.label}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="gov reveal">
-          <h3>{servicesSection.govTitle}</h3>
-          <ul id="gov-list" className={`chips${allGov ? '' : ' is-collapsed'}`}>
-            {govServices.map((g) => (
-              <li key={g}>{g}</li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            className="more-btn"
-            aria-expanded={allGov}
-            aria-controls="gov-list"
-            onClick={() => setAllGov((v) => !v)}
-          >
-            {allGov ? 'Show fewer' : `Show all ${govServices.length}`}
-            <Icon name="chevron" />
-          </button>
-        </div>
-        <div className="partners reveal">
-          <h3>{partnersSection.title}</h3>
-          <div className="partners-grid">
-            {partners.map((group) => (
-              <div className="partner-group" key={group.title}>
-                <p className="pg-title">
-                  <Icon name={group.icon} /> {group.title}
-                </p>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="irctc reveal">
-          <span className="irctc-icon">
-            <Icon name="train" />
-          </span>
-          <div className="irctc-body">
-            <h3>{irctc.title}</h3>
-            <p>{keep(irctc.text)}</p>
-          </div>
-          <ul className="irctc-list">
-            {irctc.benefits.map((b) => (
-              <li key={b}>
-                <Icon name="checkCircle" />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Training() {
-  const { app } = trainingSection
-  return (
-    <section id="training" className="section">
-      <div className="container training-grid">
-        <div className="reveal">
-          <Title parts={trainingSection.title} />
-          <span className="title-bar" aria-hidden="true" />
-          <p className="training-text">{keep(trainingSection.text)}</p>
-          <ul className="pills">
-            {trainingSection.pills.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="app-card reveal" style={{ '--d': '120ms' }}>
-          <Waves />
-          <div className="app-head">
-            <span className="app-icon">
-              <Icon name="smartphone" />
-            </span>
-            <div>
-              <p className="app-kicker">{app.kicker}</p>
-              <p className="app-name">{app.name}</p>
-            </div>
-          </div>
-          <h3>{app.title}</h3>
-          <ul className="app-features">
-            {app.features.map((f) => (
-              <li key={f}>
-                <Icon name="checkCircle" />
-                {f}
-              </li>
-            ))}
-          </ul>
-          <div className="app-stores">
-            {app.stores.map((store) => (
-              <span key={store}>{store}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Process() {
   return (
-    <section id="process" className="section section-mint">
+    <section id="process" className="section">
       <div className="container">
         <div className="section-head center reveal">
           <Title parts={processSection.title} />
           <p className="section-sub">{processSection.sub}</p>
         </div>
-        <div className="needs reveal">
+        <ol className="steps">
+          {process.map((step, i) => (
+            <li className="step reveal" key={step.title} style={{ '--d': `${i * 110}ms` }}>
+              <span className="step-circle">
+                <Icon name={step.icon} />
+                <span className="step-badge">{i + 1}</span>
+              </span>
+              <h3>{step.title}</h3>
+              <p>{keep(step.text)}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="needs needs-after reveal">
           <h3>{requirements.title}</h3>
           <ul className="needs-grid">
             {requirements.items.map((item) => (
@@ -584,55 +382,16 @@ function Process() {
             ))}
           </ul>
         </div>
-        <ol className="steps">
-          {process.map((step, i) => (
-            <li className="step reveal" key={step.title} style={{ '--d': `${i * 110}ms` }}>
-              <span className="step-circle">
-                <Icon name={step.icon} />
-                <span className="step-badge">{i + 1}</span>
-              </span>
-              <h3>{step.title}</h3>
-              <p>{keep(step.text)}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   )
 }
 
-function Recognition() {
+function Brochure() {
   return (
-    <section id="awards" className="section">
+    <section id="brochure" className="section section-mint brochure-section">
       <div className="container">
-        <div className="section-head center reveal">
-          <Title parts={recognitionSection.title} />
-          <p className="section-sub">{keep(recognitionSection.sub)}</p>
-        </div>
-        <ul className="awards">
-          {awards.map((award, i) => (
-            <li className="award reveal" key={award.title} style={{ '--d': `${i * 80}ms` }}>
-              <span className="award-icon">
-                <Icon name="trophy" />
-              </span>
-              <h3>{award.title}</h3>
-              <p>{award.by}</p>
-            </li>
-          ))}
-        </ul>
-        <ul className="certs">
-          {certificates.map((c) => (
-            <li className="cert reveal" key={c.title}>
-              <Icon name="shieldCheck" />
-              <span>
-                <strong>{c.title}</strong>
-                <small>{c.text}</small>
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <div id="brochure" className="brochure reveal">
+        <div className="brochure reveal">
           <Waves />
           <img className="brochure-cover" src={brochure.cover} alt={`Cover of ${brochure.title}`} loading="lazy" />
           <div className="brochure-body">
@@ -656,100 +415,6 @@ function Recognition() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Stories() {
-  return (
-    <section id="stories" className="section section-mint">
-      <div className="container">
-        <div className="section-head center reveal">
-          <Title parts={storiesSection.title} />
-          <p className="section-sub">{keep(storiesSection.sub)}</p>
-        </div>
-        <div className="stories">
-          {stories.map((s, i) => (
-            <figure className="story reveal" key={s.name} style={{ '--d': `${i * 90}ms` }}>
-              <span className="quote-mark" aria-hidden="true">
-                “
-              </span>
-              <blockquote>{keep(s.quote)}</blockquote>
-              <figcaption>
-                <span className="story-avatar" aria-hidden="true">
-                  {s.name[0]}
-                </span>
-                <span>
-                  <strong>{s.name}</strong>
-                  <small>
-                    {keep(profile.company)} CSP partner, {s.place}
-                  </small>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Faq() {
-  return (
-    <section id="faq" className="section">
-      <div className="container faq-grid">
-        <div className="section-head reveal">
-          <Title parts={faqSection.title} />
-          <span className="title-bar" aria-hidden="true" />
-          <p className="section-sub">{faqSection.sub}</p>
-          <a href={waHref()} className="btn btn-green" {...external}>
-            <Icon name="chat" /> Ask on WhatsApp
-          </a>
-        </div>
-        <div className="faq-list">
-          {faqs.map((f, i) => (
-            <details className="faq reveal" key={f.q} open={i === 0}>
-              <summary>
-                <span>{keep(f.q)}</span>
-                <Icon name="chevron" />
-              </summary>
-              <p>{keep(f.a)}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Experience() {
-  return (
-    <section id="experience" className="section section-mint">
-      <div className="container exp-grid">
-        <div className="section-head reveal">
-          <Title parts={experienceSection.title} />
-          <span className="title-bar" aria-hidden="true" />
-        </div>
-        <ol className="timeline">
-          {experience.map((job) => (
-            <li className={`job reveal${job.current ? ' is-current' : ''}`} key={job.period + job.title}>
-              <div className="job-meta">
-                {job.period && <span className="job-period">{job.period}</span>}
-                {job.current && <span className="job-now">Current</span>}
-              </div>
-              <div className="job-body">
-                <h3>{job.title}</h3>
-                <p className="job-company">{keep(job.company)}</p>
-                <ul>
-                  {job.points.map((pt) => (
-                    <li key={pt}>{keep(pt)}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   )
@@ -869,7 +534,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container footer-grid">
+      <div className="container footer-grid footer-simple">
         <div className="f-col f-brand">
           <a href="#top" className="brand brand-light">
             <span className="brand-mark" aria-hidden="true">
@@ -891,17 +556,6 @@ function Footer() {
         </div>
 
         <div className="f-col">
-          <h3>Our Services</h3>
-          <ul>
-            {footer.services.map((s) => (
-              <li key={s}>
-                <a href="#services">{s}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="f-col">
           <h3>{keep(profile.company)} Office</h3>
           <address>
             {company.office.map((line) => (
@@ -909,20 +563,6 @@ function Footer() {
             ))}
           </address>
           <ul>
-            {company.phones.map((p) => (
-              <li key={p}>
-                <a href={telHref(p)}>
-                  <Icon name="phone" /> {p}
-                </a>
-              </li>
-            ))}
-            {company.email && (
-              <li>
-                <a href={`mailto:${company.email}`}>
-                  <Icon name="mail" /> {company.email}
-                </a>
-              </li>
-            )}
             <li>
               <a href={company.website} {...external}>
                 <Icon name="globe" /> {company.website.replace(/^https?:\/\//, '')}
@@ -973,20 +613,13 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <TopBar />
       <Header active={active} />
       <main id="main">
         <Hero />
-        <About />
-        <Glance />
-        <Help />
         <Services />
-        <Training />
+        <Glance />
         <Process />
-        <Recognition />
-        <Stories />
-        <Faq />
-        <Experience />
+        <Brochure />
         <Contact />
       </main>
       <Footer />
