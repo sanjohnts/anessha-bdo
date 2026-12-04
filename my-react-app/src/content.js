@@ -35,12 +35,12 @@ export const profile = {
   award: 'Franchise Kerala Award winner',
 }
 
-// The franchise brochure (a lighter copy of "Brochure Short.pdf").
+// The franchise brochure ("Brochure V3-2.pdf", with Aneesha's number on every page).
 export const brochure = {
   url: '/e-mithram-brochure.pdf',
   fileName: 'e-Mithram-Franchise-Brochure.pdf',
   cover: '/brochure-cover.jpg',
-  size: '4.8 MB',
+  size: '3.6 MB',
   title: `The ${name} Franchise Brochure`,
   text: 'Services, training and support, the IRCTC agency, awards, and how to join, all in one place.',
   note: 'Malayalam · 13 pages · PDF',
