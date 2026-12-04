@@ -7,12 +7,8 @@ Built with React + Vite.
 ## Editing the text
 
 All the words on the site live in **`src/content.js`**. Change them there, save,
-and the page updates.
-
-The site is a short landing page: hero with photo, services, key numbers, how it
-works, brochure download and a WhatsApp enquiry form. The longer version (about,
-training, awards, stories, FAQ, experience) is in the git history at commit
-`d2fdb5b`.
+and the page updates. Lines marked `TODO` are placeholders to replace with real
+details (phone, WhatsApp, email, LinkedIn, numbers, job history).
 
 - **Photo:** `public/aneesha.jpg`. Replace that file to change the photo.
 - **e-Mithram details** (centres, services, office address, testimonials) were
