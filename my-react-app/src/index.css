@@ -1,0 +1,91 @@
+/* Colours and fonts follow the e-Mithram website (emitram.com). */
+:root {
+  --teal-950: #0f3f45;
+  --teal-900: #12464f;
+  --teal-800: #235764;
+  --teal-700: #1d7675;
+  --teal-600: #2a8193;
+  --teal-footer: #007a70;
+  --green: #19a684;
+  --green-2: #22bca6;
+  --green-dark: #0d7f64;
+  --mint: #eef8f7;
+  --mint-2: #e8f5f4;
+  --mint-line: #b3e5da;
+  --lime: #d9e535;
+  --lime-bright: #f2ff3d;
+  --blue: #0058c9;
+  --blue-teal: #00838f;
+  --card-grey: #f4f5f3;
+  --text: #1e2939;
+  --muted: #4a5565;
+  --line: #dfe7e6;
+
+  --sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Anek Malayalam', 'Poppins', system-ui, sans-serif;
+
+  --max: 1200px;
+  --header-h: 80px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--lime);
+  color: #111;
+}
